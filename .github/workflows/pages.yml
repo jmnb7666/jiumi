@@ -1,4 +1,4 @@
-name: pages
+name: deploy
 on:
   push:
     branches: [main]
@@ -11,13 +11,14 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: fetch page
+        run: |
+          curl -fsSL -o index.html "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Mv23bK1aCo4DEhxjqtvcEgDsnIC"
+          ls -l index.html
       - uses: actions/configure-pages@v5
         with:
           enablement: true
